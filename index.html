@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Qissati – Prototipe Aplikasi Belajar Qira'ah</title>
+<meta name="claude:search" content="Prototipe interaktif aplikasi mobile Qissati untuk belajar membaca bahasa Arab (qira'ah) lewat cerita pendek. Ada 9 layar yang bisa diklik: beranda, materi, latihan, umpan balik, profil, aksesibilitas, onboarding, dan kamus. Tampilan hijau dan emas ala aplikasi ponsel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#16543a;--gold:#c49a3c;--bg:#f4f1e8;--card:#fff;--ink:#1e1e1e;--mut:#6b6b6b;--lt:#ecf4ef;--red:#b8503c;--ar:24px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#1c2621;--ink:#f0f0ec;--mut:#a9b3ad;--lt:#22302a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111815;--card:#1c2621;--ink:#f0f0ec;--mut:#a9b3ad;--lt:#22302a;color-scheme:dark}
+:root.hc{--ink:#000;--mut:#222;--g:#0b3b27}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+.ph{max-width:420px;margin:0 auto;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.s{display:none;flex:1;flex-direction:column;padding-bottom:84px}.s.on{display:flex}
+.top{background:var(--g);color:#fff;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px}
+.top a{color:#fff;text-decoration:none;font-size:22px}
+.b{padding:16px}h2{color:var(--g);font-size:18px;margin:14px 0 8px}:root[data-theme="dark"] h2{color:#7cc9a3}
+.ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro",serif;direction:rtl;font-size:var(--ar);line-height:1.9}
+.card{background:var(--card);border:1.5px solid #cfd8d2;border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{background:var(--g);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px}.hero .ar{font-size:34px}
+.bar{height:8px;background:#ffffff40;border-radius:4px;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid a{background:var(--lt);border:1.5px solid var(--g);border-radius:16px;padding:18px 12px;color:var(--ink);text-decoration:none;font-weight:700}.grid small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
+.btn{display:block;width:100%;background:var(--g);color:#fff;border:0;border-radius:24px;padding:14px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer}.btn.o{background:transparent;color:var(--g);border:2px solid var(--g)}.btn.y{background:var(--gold);color:#1e1e1e}
+.opt{display:block;width:100%;text-align:right;background:var(--card);border:2px solid #cfd8d2;border-radius:14px;padding:10px 16px;margin-bottom:10px;color:var(--ink);cursor:pointer}.opt.sel{border-color:var(--g);background:var(--lt)}
+.w{cursor:pointer;border-bottom:2px dotted var(--gold)}
+#tip{background:#fcf7e8;color:#1e1e1e;border:1.5px solid var(--gold);border-radius:14px;padding:12px;margin-top:10px;min-height:56px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:var(--card);border-top:1px solid #ccc;display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;text-align:center;padding:12px 4px;color:var(--mut);text-decoration:none;font-size:13px}nav a.on{color:var(--g);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ccc5}
+.row input[type=checkbox]{width:24px;height:24px;accent-color:var(--g)}
+.pr{height:12px;background:#ccc8;border-radius:6px;margin:4px 0 12px}.pr i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.st{display:flex;gap:8px}.st div{flex:1;background:var(--lt);border:1.5px solid var(--g);border-radius:14px;text-align:center;padding:10px 2px;font-size:12px}.st b{display:block;font-size:24px;color:var(--g)}
+.c{text-align:center}.bad{border-color:var(--red);background:#fdeee9;color:#1e1e1e}
+</style>
+</head>
+<body>
+<div class="ph">
+<section class="s on" id="welcome"><div class="b c"><div class="ar" style="font-size:56px;color:var(--g);margin-top:40px">قِصَّتِي</div><h1 style="color:var(--g);margin:0">Qissati</h1><p style="color:var(--mut)">Belajar membaca Arab lewat cerita</p></div>
+<div class="b"><h2>Pilih tingkat kemampuan</h2><label class="card" style="display:block"><input type="radio" name="lv" checked> Pemula (harakat penuh)</label><label class="card" style="display:block"><input type="radio" name="lv"> Menengah (harakat sebagian)</label><label class="card" style="display:block"><input type="radio" name="lv"> Mahir (tanpa harakat)</label><p style="color:var(--mut);font-size:14px">Tanpa akun dan tanpa data pribadi. Kode kelas dari guru bersifat opsional.</p><a class="btn" href="#home">Mulai</a></div></section>
+
+<section class="s" id="home"><div class="top">Qissati</div><div class="b"><h2 style="margin-top:0">Assalamu'alaikum, Siswa!</h2><div class="hero"><small style="color:var(--gold);font-weight:700">LANJUTKAN MEMBACA</small><div class="ar" style="text-align:right">أُسْرَتِي</div><div>Level 1 · Cerita 1 dari 5</div><div class="bar"><i style="width:40%"></i></div></div>
+<div class="grid"><a href="#menu">Materi<small>Cerita &amp; kosakata</small></a><a href="#quiz">Latihan<small>Kuis &amp; permainan</small></a><a href="#dict">Kamus<small>Kata yang disimpan</small></a><a href="#access">Pengaturan<small>Tampilan &amp; suara</small></a></div></div></section>
+
+<section class="s" id="menu"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Menu Materi</div><div class="b"><h2 style="margin-top:0">Pilih level belajar</h2>
+<a href="#reader" class="card" style="display:block;text-decoration:none;color:inherit"><small style="color:var(--gold);font-weight:700">LEVEL 1</small><div class="ar" style="float:right;color:var(--g);line-height:1.4">أُسْرَتِي</div><b>Keluarga &amp; Diri Sendiri</b><br><small>5 cerita · 10 menit</small></a>
+<div class="card" style="opacity:.8"><small><b>LEVEL 2</b></small><div class="ar" style="float:right;line-height:1.4">مَدْرَسَتِي</div><b>Sekolah &amp; Teman</b><br><small>Terkunci: selesaikan Level 1</small></div>
+<div class="card" style="opacity:.8"><small><b>LEVEL 3</b></small><div class="ar" style="float:right;line-height:1.4">بَيْتِي</div><b>Rumah &amp; Kegiatan</b><br><small>Terkunci: selesaikan Level 2</small></div></div></section>
+
+<section class="s" id="reader"><div class="top"><a href="#menu" aria-label="Kembali">‹</a>Cerita 1: Keluarga</div><div class="b"><p style="color:var(--mut);margin:0 0 8px">Ketuk kata bergaris titik untuk melihat arti.</p>
+<div class="card"><div class="ar c" style="font-weight:700;color:var(--g)"><span class="w" data-m="keluargaku">أُسْرَتِي</span></div>
+<div class="ar" id="story"><div>أَنَا أَحْمَدُ. أَنَا <span class="w" data-m="siswa (laki-laki)">طَالِبٌ</span> فِي الْمَدْرَسَةِ.</div><div>هَذَا <span class="w" data-m="ayahku">أَبِي</span>. هُوَ <span class="w" data-m="guru (laki-laki)">مُدَرِّسٌ</span>.</div><div>هَذِهِ <span class="w" data-m="ibuku">أُمِّي</span>. هِيَ <span class="w" data-m="dokter (perempuan)">طَبِيبَةٌ</span>.</div><div>عِنْدِي <span class="w" data-m="saudari perempuan">أُخْتٌ</span> صَغِيرَةٌ. اسْمُهَا فَاطِمَةُ.</div><div>نَحْنُ نُحِبُّ أُسْرَتَنَا.</div></div></div>
+<div id="tip">Belum ada kata dipilih.</div><button class="btn" id="play">🔊 Putar Audio (baca semua)</button>
+<label class="row"><span>Tampilkan harakat</span><input type="checkbox" id="hk" checked></label>
+<a class="btn y" href="#quiz">Latihan ›</a></div></section>
+
+<section class="s" id="quiz"><div class="top"><a href="#reader" aria-label="Kembali">‹</a>Latihan 1</div><div class="b"><small style="color:var(--mut)">Soal 1 dari 1</small><h2>Pilih jawaban yang benar:</h2><div class="card ar c" style="font-weight:700;font-size:30px">مَا اسْمُ الْأُخْتِ؟</div>
+<button class="opt ar" data-a="0">زَيْنَبُ</button><button class="opt ar" data-a="1">فَاطِمَةُ</button><button class="opt ar" data-a="0">عَائِشَةُ</button>
+<button class="btn" id="chk">Periksa Jawaban</button></div></section>
+
+<section class="s" id="result"><div class="top"><a href="#quiz" aria-label="Kembali">‹</a>Hasil Latihan</div><div class="b c"><div class="card"><small>Skor Anda</small><div id="sc" style="font-size:44px;font-weight:700;color:var(--g)">–</div></div><div class="ar" id="msg" style="font-size:36px;color:var(--gold)"></div><div class="card bad" id="fix" style="display:none;text-align:left"><b>Perlu diperbaiki</b><br>Jawaban benar: <span class="ar">فَاطِمَةُ</span><br><small>Lihat kalimat ke-4 pada teks.</small></div><a class="btn o" href="#quiz">Ulangi</a><a class="btn" href="#profile">Lihat Progres</a></div></section>
+
+<section class="s" id="profile"><div class="top">Profil &amp; Progres</div><div class="b c"><div style="width:80px;height:80px;border-radius:50%;background:var(--gold);margin:0 auto 8px"></div><b>Siswa (nama panggilan)</b><br><small style="color:var(--mut)">Kelas VIII · Madrasah Tsanawiyah</small>
+<div class="st" style="margin:16px 0"><div><b>12</b>Cerita selesai</div><div><b>86</b>Kata dikuasai</div><div><b>5</b>Hari beruntun</div></div>
+<div style="text-align:left"><h2>Kemajuan per level</h2>Level 1<div class="pr"><i style="width:80%"></i></div>Level 2<div class="pr"><i style="width:40%"></i></div>Level 3<div class="pr"><i style="width:0"></i></div></div></div></section>
+
+<section class="s" id="access"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Aksesibilitas</div><div class="b"><h2 style="margin-top:0">Ukuran huruf Arab</h2><div class="card ar c" style="font-weight:700">أُسْرَتِي</div><input type="range" id="fs" min="20" max="48" value="24" style="width:100%;accent-color:var(--g)" aria-label="Ukuran huruf Arab">
+<label class="row"><span>Kontras tinggi</span><input type="checkbox" id="hc"></label><label class="row"><span>Mode gelap</span><input type="checkbox" id="dk"></label><label class="row"><span>Suara / audio</span><input type="checkbox" id="au" checked></label><label class="row"><span>Kurangi animasi</span><input type="checkbox" checked></label><label class="row"><span>Kompatibel TalkBack / VoiceOver</span><input type="checkbox" checked></label><p style="color:var(--mut);font-size:14px">Semua pengaturan tersimpan di perangkat.</p></div></section>
+
+<section class="s" id="dict"><div class="top"><a href="#home" aria-label="Kembali">‹</a>Kamus Saya</div><div class="b"><input placeholder="Cari kata..." style="width:100%;padding:12px;border-radius:24px;border:1.5px solid #bbb;margin-bottom:12px;font-size:16px;background:var(--card);color:var(--ink)">
+<div class="card row"><span>keluarga</span><span class="ar" style="color:var(--g);font-weight:700">أُسْرَةٌ</span></div><div class="card row"><span>ayah</span><span class="ar" style="color:var(--g);font-weight:700">أَبٌ</span></div><div class="card row"><span>ibu</span><span class="ar" style="color:var(--g);font-weight:700">أُمٌّ</span></div><div class="card row"><span>saudari perempuan</span><span class="ar" style="color:var(--g);font-weight:700">أُخْتٌ</span></div><div class="card row"><span>guru (laki-laki)</span><span class="ar" style="color:var(--g);font-weight:700">مُدَرِّسٌ</span></div><div class="card row"><span>dokter (perempuan)</span><span class="ar" style="color:var(--g);font-weight:700">طَبِيبَةٌ</span></div></div></section>
+
+<nav><a href="#home" data-n="home">Beranda</a><a href="#menu" data-n="menu">Materi</a><a href="#quiz" data-n="quiz">Latihan</a><a href="#profile" data-n="profile">Profil</a></nav>
+</div>
+<script>
+var ids=["welcome","home","menu","reader","quiz","result","profile","access","dict"],R=document.documentElement;
+function go(){var h=(location.hash||"#welcome").slice(1);if(ids.indexOf(h)<0)h="welcome";
+ids.forEach(function(i){document.getElementById(i).classList.toggle("on",i===h)});
+document.querySelector("nav").style.display=h==="welcome"?"none":"flex";
+var m={reader:"menu",result:"quiz",access:"home",dict:"home"}[h]||h;
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.n===m)});window.scrollTo(0,0)}
+addEventListener("hashchange",go);go();
+document.querySelectorAll(".w").forEach(function(w){w.onclick=function(){document.getElementById("tip").innerHTML='<span class="ar" style="font-weight:700;color:#16543a">'+w.textContent+'</span> &nbsp;= <b>'+w.dataset.m+'</b>'}});
+var orig=new Map(),pick=null;
+function walk(){var t=document.createTreeWalker(document.getElementById("reader"),NodeFilter.SHOW_TEXT),n,a=[];while(n=t.nextNode())if(/[\u0600-\u06FF]/.test(n.data))a.push(n);return a}
+document.getElementById("hk").onchange=function(e){walk().forEach(function(n){if(!orig.has(n))orig.set(n,n.data);n.data=e.target.checked?orig.get(n):orig.get(n).replace(/[\u064B-\u0652\u0670]/g,"")})};
+document.getElementById("fs").oninput=function(e){R.style.setProperty("--ar",e.target.value+"px")};
+document.getElementById("hc").onchange=function(e){R.classList.toggle("hc",e.target.checked)};
+document.getElementById("dk").onchange=function(e){R.dataset.theme=e.target.checked?"dark":"light"};
+document.querySelectorAll(".opt").forEach(function(o){o.onclick=function(){document.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel")});o.classList.add("sel");pick=o.dataset.a}});
+document.getElementById("chk").onclick=function(){if(pick===null)return;var ok=pick==="1";document.getElementById("sc").textContent=ok?"100 / 100":"0 / 100";document.getElementById("msg").textContent=ok?"أَحْسَنْتَ!":"حَاوِلْ مَرَّةً أُخْرَى";document.getElementById("fix").style.display=ok?"none":"block";location.hash="#result"};
+var au=document.getElementById("au");
+function say(t){if(!au.checked||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;var v=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf("ar")===0})[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+function tone(f,d){if(!au.checked)return;try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+document.querySelectorAll(".w").forEach(function(w){w.addEventListener("click",function(){say(w.textContent)})});
+document.querySelectorAll(".opt").forEach(function(o){o.addEventListener("click",function(){say(o.textContent)})});
+document.getElementById("play").addEventListener("click",function(){if(window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.cancel();return}say(document.getElementById("story").textContent)});
+document.getElementById("chk").addEventListener("click",function(){if(pick===null)return;if(pick==="1"){tone(660,.15);setTimeout(function(){tone(880,.25)},170);setTimeout(function(){say("أَحْسَنْتَ")},500)}else tone(220,.4)});
+addEventListener("hashchange",function(){if(window.speechSynthesis)speechSynthesis.cancel()});
+</script>
+</body>
+</html>
